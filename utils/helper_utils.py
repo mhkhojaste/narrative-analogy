@@ -90,7 +90,7 @@ def get_qwen3_8_model_vllm():
         _qwen3_8_model_vllm = LLM(
             model="Qwen/Qwen3-8B",
             trust_remote_code=True,     
-            tensor_parallel_size=2,     
+            tensor_parallel_size=1,     
             dtype="float16",            
             gpu_memory_utilization=0.90, #0.9
             max_model_len=8000,         
@@ -107,7 +107,7 @@ def get_llama31_8_model_vllm():
         _llama31_8_model_vllm = LLM(
             model=model_name,
             trust_remote_code=True,
-            tensor_parallel_size=2,       # same settings as Qwen
+            tensor_parallel_size=1,       # same settings as Qwen
             dtype="float16",
             gpu_memory_utilization=0.90,
             max_model_len=8000,

@@ -26,6 +26,7 @@ from hungarian_algorithm import algorithm
 from scipy.optimize import linear_sum_assignment
 import networkx as nx
 import matplotlib.pyplot as plt
+from scipy.stats import rankdata
 
 
 random.seed(309)
@@ -168,6 +169,74 @@ def fit_mahalanobis_from_dict(embedding_dict):
     return estimator.precision_
 
 
+
+def record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, category):
+    scores = np.asarray(total_scores, dtype=np.float64)
+
+    if scores.ndim != 1:
+        raise ValueError(f"Candidate scores must be one-dimensional at sample {index}.")
+
+    if len(scores) != len(target_keys):
+        raise ValueError(f"Sample {index} has {len(scores)} scores but " f"{len(target_keys)} targets.")
+
+    if np.any(np.isnan(scores)):
+        raise ValueError(f"NaN candidate score at sample {index}.")
+
+    # The highest score receives rank 1.
+    # Tied scores receive their average rank.
+    ranks = rankdata(-scores, method="average")
+
+    spearman_dict[int(index)] = {
+        "sample_index": int(index),
+        "category": category,  
+        "correct_answer": int(correct_answer),
+        "target_keys": list(target_keys),
+        "scores": [
+            float(score) if np.isfinite(score) else None
+            for score in scores
+        ],
+        "ranks": [float(rank) for rank in ranks],
+    }
+
+
+def save_spearman_rankings(spearman_dict, args):
+    output_dir = args.config.get("spearman_output_dir", os.path.join(RESULTS_DIR, "spearman_rankings"),)
+    os.makedirs(output_dir, exist_ok=True)
+
+    file_parts = [args.model, args.dataset, args.unit, args.scoring_method, args.global_map]
+
+    filename = "__".join(
+        re.sub(r"[^A-Za-z0-9_.-]+", "_", str(part))
+        for part in file_parts
+    )
+    output_path = os.path.join(output_dir, f"{filename}.json")
+
+    payload = {
+        "metadata": {
+            "model": args.model,
+            "dataset": args.dataset,
+            "unit": args.unit,
+            "scoring_method": args.scoring_method,
+            "global_map": args.global_map,
+            "config": args.config,
+        },
+        "samples": [
+            spearman_dict[index]
+            for index in sorted(spearman_dict)
+        ],
+    }
+
+    with open(output_path, "w", encoding="utf-8") as output_file:
+        json.dump(
+            payload,
+            output_file,
+            indent=2,
+            allow_nan=False,
+        )
+
+    print(f"[Spearman] Saved rankings to: {output_path}")
+    return output_path
+
 def Greedy_mapping(main_data, main_units, embedding_model, nli_model, nli_token, args):
 
     all_stories_events, nli_pairs = extract_story_units(main_data, main_units, args)
@@ -196,6 +265,7 @@ def Greedy_mapping(main_data, main_units, embedding_model, nli_model, nli_token,
     category_dict_ref = {'low-near': 294, 'low-far': 294, 'high-near': 253, 'high-far': 254}
     category_dict = {'low-near': 0, 'low-far': 0, 'high-near': 0, 'high-far': 0}
     tie_count = 0
+    spearman_dict = {}
 
     for index in tqdm(range(len(main_data)), desc="Mapping process"):
         sample_unit = main_units[index]
@@ -217,6 +287,9 @@ def Greedy_mapping(main_data, main_units, embedding_model, nli_model, nli_token,
 
             total_scores.append(current_total_score)
 
+        if args.config.get("spearman", False):
+            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, category)
+
         max_score = max(total_scores)
         max_indices = [i for i, score in enumerate(total_scores) if score == max_score]
         if len(max_indices) > 1:
@@ -229,6 +302,9 @@ def Greedy_mapping(main_data, main_units, embedding_model, nli_model, nli_token,
     
 
     result = round(metrics.accuracy_score(y_true, y_pred), 2)
+    if args.config.get("spearman", False):
+        save_spearman_rankings(spearman_dict, args)
+
     print("Greedy mapping ties:", tie_count)
 
     if args.dataset == "ARN":
@@ -267,6 +343,7 @@ def Linear_mapping(main_data, main_units, embedding_model, nli_model, nli_token,
 
     category_dict_ref = {"low-near": 294, "low-far": 294, "high-near": 253, "high-far": 254}
     category_dict = {"low-near": 0, "low-far": 0, "high-near": 0, "high-far": 0}
+    spearman_dict = {}
 
     for index in tqdm(range(len(main_data)), desc="Linear positional mapping"):
 
@@ -388,6 +465,9 @@ def Linear_mapping(main_data, main_units, embedding_model, nli_model, nli_token,
         assert len(total_scores) == len(target_keys), f"Missing target scores at sample {index}"
         assert np.all(np.isfinite(total_scores)), f"Invalid candidate scores at sample {index}"
 
+        if args.config.get("spearman", False):
+            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, category)
+
         max_score = max(total_scores)
         max_indices = [i for i, score in enumerate(total_scores) if score == max_score]
         if len(max_indices) > 1:
@@ -403,6 +483,8 @@ def Linear_mapping(main_data, main_units, embedding_model, nli_model, nli_token,
             category_dict[category] += 1
 
     result = round(metrics.accuracy_score(y_true, y_pred), 2)
+    if args.config.get("spearman", False):
+        save_spearman_rankings(spearman_dict, args)
     print("Linear mapping ties:", tie_count)
 
     if args.dataset == "ARN":
@@ -472,6 +554,7 @@ def Role_constrained_mapping(main_data, main_units, main_arc_units, embedding_mo
 
     category_dict_ref = {"low-near": 294, "low-far": 294, "high-near": 253, "high-far": 254}
     category_dict = {"low-near": 0, "low-far": 0, "high-near": 0, "high-far": 0}
+    spearman_dict = {}
 
     empty_target_mappings = 0
     empty_sample_mappings = 0
@@ -566,6 +649,9 @@ def Role_constrained_mapping(main_data, main_units, main_arc_units, embedding_mo
 
         valid_scores = [score for score in total_scores if np.isfinite(score)]
 
+        if args.config.get("spearman", False):
+            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, category)
+
         if not valid_scores:
             empty_sample_mappings += 1
             max_index = random.randrange(len(target_keys))
@@ -585,6 +671,8 @@ def Role_constrained_mapping(main_data, main_units, main_arc_units, embedding_mo
     print("Samples without any valid TP mapping:", empty_sample_mappings)
 
     result = round(metrics.accuracy_score(y_true, y_pred), 2)
+    if args.config.get("spearman", False):
+        save_spearman_rankings(spearman_dict, args)
     print("Role mapping ties:", tie_count)
 
     if args.dataset == "ARN":
@@ -625,6 +713,7 @@ def Global_assignment_mapping(main_data, main_units, embedding_model, nli_model,
     category_dict = {"low-near": 0, "low-far": 0, "high-near": 0, "high-far": 0}
 
     tie_count = 0
+    spearman_dict = {}
 
     for index in tqdm(range(len(main_data)), desc="Global assignment mapping"):
         sample_unit = main_units[index]
@@ -727,6 +816,9 @@ def Global_assignment_mapping(main_data, main_units, embedding_model, nli_model,
         if not valid_scores:
             raise ValueError(f"No valid target scores at sample {index}.")
 
+        if args.config.get("spearman", False):
+            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, category)
+
         max_score = max(total_scores)
         max_indices = [i for i, score in enumerate(total_scores) if score == max_score]
 
@@ -741,6 +833,8 @@ def Global_assignment_mapping(main_data, main_units, embedding_model, nli_model,
     
 
     result = round(metrics.accuracy_score(y_true, y_pred), 2)
+    if args.config.get("spearman", False):
+        save_spearman_rankings(spearman_dict, args)
     print("Global assignment ties:", tie_count)
 
     if args.dataset == "ARN":
@@ -1297,6 +1391,7 @@ def GED_mapping(main_data, main_events, main_conceptual, main_evaluative, main_a
     failed_ged_comparisons = 0
     near_timeout_comparisons = 0
     ged_timeout = float(args.config.get("ged_timeout", 5.0))
+    spearman_dict = {}
 
     for index in tqdm(range(len(main_data)), desc=f"GED mapping ({args.global_map})"):
         sample_events = main_events[index]
@@ -1336,6 +1431,9 @@ def GED_mapping(main_data, main_events, main_conceptual, main_evaluative, main_a
         if not valid_scores:
             raise ValueError(f"No valid GED target scores at sample {index}.")
 
+        if args.config.get("spearman", False):
+            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, category)
+
         max_score = max(total_scores)
         max_indices = [i for i, score in enumerate(total_scores) if score == max_score]
 
@@ -1355,6 +1453,8 @@ def GED_mapping(main_data, main_events, main_conceptual, main_evaluative, main_a
     print("Comparisons near timeout:", near_timeout_comparisons)
 
     result = round(metrics.accuracy_score(y_true, y_pred), 2)
+    if args.config.get("spearman", False):
+        save_spearman_rankings(spearman_dict, args)
 
     if args.dataset == "ARN":
         for key in category_dict:
@@ -1511,12 +1611,8 @@ def run_main_mapping(args):
         main_data, main_events, main_conceptual, main_evaluative, main_arc, main_stage, main_timeline = load_ged_data(args)
         accuracy, arn_category_accuracy = GED_mapping(main_data, main_events, main_conceptual, main_evaluative, main_arc, main_stage, main_timeline, embedding_model, nli_model, nli_token, args)
 
-        
-    
     print("accuracy: ", accuracy)
     print("arn_category: ", arn_category_accuracy)
-    
-    append_results(args, accuracy, arn_category_accuracy)
-    
-    elapsed_time_overall = time.perf_counter() - start_time_overall
-    # print("time overall for : ", float(args.config.get("ged_timeout", 5.0)), " is: ", elapsed_time_overall)
+
+    if not args.config.get("spearman", False):
+        append_results(args, accuracy, arn_category_accuracy)

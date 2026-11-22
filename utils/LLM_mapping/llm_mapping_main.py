@@ -456,6 +456,109 @@ def get_correct_answer(main_data, index, args):
 
     return correct_answer, category
 
+
+def record_statistical_sample(prediction_dict, index, correct_answer, predicted_answer, category):
+    index = int(index)
+
+    if index in prediction_dict:
+        raise ValueError(
+            f"Duplicate statistical prediction for sample {index}."
+        )
+
+    prediction_dict[index] = {
+        "sample_index": index,
+        "category": str(category),
+        "correct_answer": int(correct_answer),
+        "predicted_answer": int(predicted_answer),
+    }
+
+
+def save_statistical_predictions(prediction_dict, args, accuracy, category_accuracy=None):
+    config = args.config if isinstance(args.config, dict) else {}
+
+    output_dir = config.get(
+        "statistical_output_dir",
+        os.path.join(RESULTS_DIR, "statistical_predictions"),
+    )
+    os.makedirs(output_dir, exist_ok=True)
+
+    prompt_name = str(config.get("prompt", "unknown_prompt"))
+    voting = bool(config.get("voting", False))
+
+    file_parts = [
+        args.model,
+        args.dataset,
+        args.unit,
+        prompt_name,
+        f"voting_{str(voting).lower()}",
+    ]
+
+    filename = "__".join(
+        re.sub(r"[^A-Za-z0-9_.-]+", "_", str(part))
+        for part in file_parts
+    )
+    output_path = os.path.join(
+        output_dir,
+        f"{filename}.json",
+    )
+
+    expected_indices = list(range(len(prediction_dict)))
+    observed_indices = sorted(prediction_dict)
+
+    if observed_indices != expected_indices:
+        missing_indices = sorted(
+            set(expected_indices) - set(observed_indices)
+        )
+        raise ValueError(
+            "Statistical predictions are incomplete. "
+            f"Missing sample indices: {missing_indices[:10]}"
+        )
+
+    payload = {
+        "metadata": {
+            "model": args.model,
+            "dataset": args.dataset,
+            "unit": args.unit,
+            "prompt": prompt_name,
+            "voting": voting,
+            "accuracy": float(accuracy),
+            "category_accuracy": (
+                category_accuracy
+                if args.dataset == "ARN"
+                else None
+            ),
+            "invalid_answer_index": int(
+                INVALID_ANSWER_INDEX
+            ),
+            "number_of_samples": len(prediction_dict),
+            "config": config,
+        },
+        "samples": [
+            prediction_dict[index]
+            for index in observed_indices
+        ],
+    }
+
+    with open(
+        output_path,
+        "w",
+        encoding="utf-8",
+    ) as output_file:
+        json.dump(
+            payload,
+            output_file,
+            indent=2,
+            ensure_ascii=False,
+            allow_nan=False,
+        )
+
+    print(
+        "[Statistical analysis] "
+        f"Saved predictions to: {output_path}"
+    )
+
+    return output_path
+
 def LLM_mapping_loop_func(main_data, args):
     prompts, target_counts = prepare_llm_mapping_prompts(main_data, args)
     batch_size = args.config.get("batch_size", 64)
@@ -479,6 +582,8 @@ def LLM_mapping_loop_func(main_data, args):
     category_dict = {"low-near": 0, "low-far": 0, "high-near": 0, "high-far": 0}
     invalid_answers = 0
     invalid_sample_answers = 0
+    statistical_analysis = bool(args.config.get("statistical_analysis", False))
+    statistical_predictions = {}
 
     for index in tqdm(range(len(main_data)), desc="LLM mapping process"):
         correct_answer, category = get_correct_answer(main_data, index, args)
@@ -513,6 +618,8 @@ def LLM_mapping_loop_func(main_data, args):
             predicted_answer = extract_llm_answer(raw_answers[index], target_counts[index])
 
         y_pred.append(predicted_answer)
+        if statistical_analysis:
+            record_statistical_sample(prediction_dict=statistical_predictions, index=index, correct_answer=correct_answer, predicted_answer=predicted_answer, category=category)
 
         if predicted_answer == INVALID_ANSWER_INDEX:
             invalid_answers += 1
@@ -532,12 +639,20 @@ def LLM_mapping_loop_func(main_data, args):
         for key in category_dict:
             category_dict[key] = round(category_dict[key] / category_dict_ref[key], 2)
 
-        save_llm_mapping_result(args, result, category_dict)
+        if statistical_analysis:
+            save_statistical_predictions(prediction_dict=statistical_predictions, args=args, accuracy=result, category_accuracy=category_dict)
+            print("Statistical-analysis mode: CSV result was not saved.")
+        else:
+            save_llm_mapping_result(args, result, category_dict)
         print("result: ", result, category_dict)
         print("---------------------------------------------------------------")
 
     elif args.dataset == "MCQ":
-        save_llm_mapping_result(args, result, "-")
+        if statistical_analysis:
+            save_statistical_predictions(prediction_dict=statistical_predictions, args=args, accuracy=result, category_accuracy=None)
+            print("Statistical-analysis mode: CSV result was not saved.")
+        else:
+            save_llm_mapping_result(args, result, "-")
         print("result: ", result)
         print("---------------------------------------------------------------")
 
