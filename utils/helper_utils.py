@@ -160,8 +160,9 @@ def write_jsonl_file(data, file_path):
 def login_huggingface(access_token):
     from huggingface_hub import login
     login(token=access_token)
-    
-login_huggingface(huggingface_key)
+
+if huggingface_key:    
+    login_huggingface(huggingface_key)
 
 def query_ollama(prompt, model='gemma3:12b'):
   messages=[]

@@ -1,10 +1,5 @@
 import os
 
-# os.environ["HF_HOME"] = "/var/scratch/zln016/huggingface"
-# os.environ["TRANSFORMERS_CACHE"] = "/var/scratch/zln016/huggingface/transformers"
-# os.environ["HF_DATASETS_CACHE"] = "/var/scratch/zln016/huggingface/datasets"
-# os.environ["VLLM_CACHE_DIR"] = "/var/scratch/zln016/vllm_cache"
-
 import json
 import argparse
 import pandas as pd

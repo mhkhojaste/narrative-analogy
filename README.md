@@ -146,7 +146,12 @@ python main.py --dataset ARN --model Qwen3-8B-vllm --task llm_mapping --unit eve
 | [`utils/Extraction/`](utils/Extraction/) | Event and abstraction extraction |
 | [`utils/Mapping/`](utils/Mapping/) | Unit scoring, alignment algorithms, and graph mapping |
 | [`utils/LLM_mapping/`](utils/LLM_mapping/) | Direct LLM baselines |
-| [`results/`](results/) | Accuracy CSVs for YARN and the baselines |
+| [`utils/analysis/`](utils/analysis/) | Confidence intervals, rank correlations, and configuration agreement analysis |
+| [`results/`](results/) | Experimental results, instance-level predictions, and correlation matrices |
+| [`results/human_analysis/Output/`](results/human_analysis/Output/) | Human evaluation annotations, scoring criteria, and detailed error analysis |
+
+
+
 
 ## Citation
 
