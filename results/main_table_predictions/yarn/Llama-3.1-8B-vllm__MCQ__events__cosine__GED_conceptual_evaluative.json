@@ -1,0 +1,8656 @@
+{
+  "metadata": {
+    "model": "Llama-3.1-8B-vllm",
+    "dataset": "MCQ",
+    "unit": "events",
+    "scoring_method": "cosine",
+    "global_map": "GED_conceptual_evaluative",
+    "config": {
+      "spearman": true,
+      "spearman_output_dir": "results/main_table_predictions/yarn",
+      "ged_timeout": 1.0
+    }
+  },
+  "samples": [
+    {
+      "sample_index": 0,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8303980976343155,
+        0.7770611521872607,
+        0.7804535566405817,
+        0.6467832467622228
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 1,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.773737940718146,
+        0.7078500008926942,
+        0.8944326743483544,
+        0.5777276984669946
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 2,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6334274551934667,
+        0.6909426740474172,
+        0.8100567236542702,
+        0.6308508159385787
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 3,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6208011656999588,
+        0.8507020398974419,
+        0.855153426527977,
+        0.6899950785769356
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 4,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8404945071254457,
+        0.8380056396126747,
+        0.9087044809545789,
+        0.8461247320686067
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 5,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.661745746102598,
+        0.6771621704101562,
+        0.8220790638165041,
+        0.821559836241332
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 6,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8360711891542781,
+        0.7968062497675419,
+        0.7580574166316252,
+        0.644918335808648
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 7,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.634481269452307,
+        0.8277915242043409,
+        0.6042398785551388,
+        0.8653031499548391
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 8,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8325409633772713,
+        0.8342560125248772,
+        0.7016432931025822,
+        0.6924857472380002
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 9,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6447441842820909,
+        0.6213214016622968,
+        0.8387041193517771,
+        0.5951015493936009
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 10,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.4910671399398283,
+        0.8989489866154534,
+        0.7060604890187581,
+        0.906833848782948
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 11,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8743061259388923,
+        0.5123699341307987,
+        0.5758305205540224,
+        0.8041252897066229
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 12,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8354559842763203,
+        0.9343167585986001,
+        0.7733315527439117,
+        0.6660839882161882
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 13,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7050697704156239,
+        0.8633908737789501,
+        0.7093218598100874,
+        0.7782195908102122
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 14,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8508441312746569,
+        0.6572363277276356,
+        0.8745304346084595,
+        0.8183003318580714
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 15,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7244996061691871,
+        0.5704688890413805,
+        0.6957591290657337,
+        0.8301212002833684
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 16,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7302482850276507,
+        0.6720155568586456,
+        0.7359444940319428,
+        0.5952201580835713
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 17,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8339425591485841,
+        0.48372218585931337,
+        0.7381773591041565,
+        0.7010255571868684
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 18,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7651819437742233,
+        0.6542882427573204,
+        0.8738485750826922,
+        0.6795714033974541
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 19,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5791835524141788,
+        0.827152424624988,
+        0.826121951852526,
+        0.6369347754451964
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 20,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8666564439024245,
+        0.8207814629588808,
+        0.8724327853747776,
+        0.8817336985043117
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 21,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6840971211592357,
+        0.8916864368048582,
+        0.6897657877869077,
+        0.8500729365782305
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 22,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5560521524060856,
+        0.6241749359501733,
+        0.5995835686723392,
+        0.6805698540475633
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 23,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8424812799150294,
+        0.696295365691185,
+        0.7848849851976741,
+        0.6670719302362866
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 24,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8279432313782829,
+        0.8275390512176922,
+        0.6687038987874985,
+        0.6260012975997395
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 25,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5935264221496053,
+        0.7917765792120587,
+        0.8258134384046901,
+        0.595577259030607
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 26,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7342118414548727,
+        0.6667935286576931,
+        0.6640055305682696,
+        0.8946091731389364
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 27,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.701488594023081,
+        0.6923160023159451,
+        0.851526528596878,
+        0.893891881135377
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 28,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.691339688996474,
+        0.6663504325681262,
+        0.5506719459186901,
+        0.645176241795222
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 29,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7626217976212502,
+        0.7709934860467911,
+        0.7929173409938812,
+        0.8937259571892875
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 30,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6446111111177338,
+        0.6456348200639088,
+        0.7952796715227041,
+        0.7775360918962039
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 31,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6792946706215541,
+        0.8924651720694133,
+        0.5535050874406642,
+        0.5554377138614655
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 32,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.9087044809545789,
+        0.8182877142514502,
+        0.892988634960992,
+        0.8470775208302906
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 33,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7616741680181943,
+        0.5199684114618734,
+        0.716096115226929,
+        0.7455836328513482
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 34,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8718751167709178,
+        0.779663236303763,
+        0.8123313012448224,
+        0.8156311024319042
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 35,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8656993412545749,
+        0.7594147441642625,
+        0.9456677255885941,
+        0.8472045276846205
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 36,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6958538989226024,
+        0.7286251324873705,
+        0.7075147044200163,
+        0.8584380488504063
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 37,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7837072663447436,
+        0.6232853149374327,
+        0.6141038969159126,
+        0.45568659099248743
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 38,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7971644371070645,
+        0.6480670637554593,
+        0.799937410110777,
+        0.6906264598170917
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 39,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6798156433635287,
+        0.8425348087080887,
+        0.687046981520123,
+        0.8109295288366931
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 40,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.824576810002327,
+        0.4947104575959119,
+        0.6582626170582242,
+        0.5000366419553757
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 41,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.862134921957146,
+        0.6542212151818805,
+        0.6925406157970428,
+        0.8328731073574587
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 42,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7670473535271252,
+        0.4459442370212995,
+        0.807934041478132,
+        0.6067538638909658
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 43,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8649568685463497,
+        0.6303728462921249,
+        0.8774811433894294,
+        0.9039686854396548
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 44,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8076702024449002,
+        0.6825066822079512,
+        0.6114221816261609,
+        0.8051364895972338
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 45,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7396068538610752,
+        0.7111539473900428,
+        0.6513218035300572,
+        0.8311295082623309
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 46,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5518754693594845,
+        0.6777620340387027,
+        0.7789711632898876,
+        0.575390649112788
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 47,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.49851465428417374,
+        0.7458239860004849,
+        0.5398425256664103,
+        0.8380641021898815
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 48,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.788908757946708,
+        0.7980275533416055,
+        0.8419910052960569,
+        0.7969946163621816
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 49,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8646974136883563,
+        0.8789664886214517,
+        0.7738008113069967,
+        0.9289626824584875
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 50,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6134825713104672,
+        0.8051364895972338,
+        0.7123949883075861,
+        0.655070848762989
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 51,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5401499298485843,
+        0.5637285641648553,
+        0.6007921546697617,
+        0.5715004320849072
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 52,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7371065106529455,
+        0.8640700050375678,
+        0.7988462630998004,
+        0.6558924689888954
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 53,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8564358082684603,
+        0.8549570488658819,
+        0.6522023528814316,
+        0.6909176955620449
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 54,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6994155015796423,
+        0.7110403433442116,
+        0.6775317173451185,
+        0.7187543906271457
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 55,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6848348610930972,
+        0.19155877060962445,
+        0.8504584335855075,
+        0.8999111694949014
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 56,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8555535552176562,
+        0.8421325744553045,
+        0.6589468697706858,
+        0.8135682974349369
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 57,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8296791017055511,
+        0.876171883727823,
+        0.8469698546188218,
+        0.8379543599273478
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 58,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8803196176886559,
+        0.6568313158220715,
+        0.8249368071556091,
+        0.8472992181777954
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 59,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8411483292778333,
+        0.5730003822933544,
+        0.7623220195665079,
+        0.860203572611014
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 60,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6966842363278072,
+        0.8316869996488094,
+        0.6775312920411427,
+        0.6462239738967683
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 61,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6706133186817169,
+        0.7964842652281126,
+        0.7106083024006624,
+        0.7565679561633329
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 62,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.709098043350073,
+        0.7052221195055888,
+        0.6379290937135618,
+        0.7146731173762908
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 63,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.638163820736938,
+        0.85251158001748,
+        0.8370630592107773,
+        0.8681481514464725
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 64,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6571488744682736,
+        0.6500747501850128,
+        0.695780574129178,
+        0.6228554762072034
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 65,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7668217873344054,
+        0.522565402767875,
+        0.573575656522404,
+        0.8037259002526601
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 66,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6881119807561238,
+        0.8773999746356692,
+        0.8353419133595058,
+        0.8516231349536351
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 67,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.800621977874211,
+        0.5929720708065562,
+        0.6259288969967101,
+        0.8904665655323437
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 68,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6544092976384692,
+        0.9000781788067385,
+        0.8705270195549184,
+        0.6981017109420564
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 69,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6442779534392886,
+        0.8036325709386305,
+        0.6095993038680818,
+        0.8627151474356651
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 70,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7304533800253501,
+        0.5391438349204905,
+        0.5579380428089815,
+        0.6555673273073302
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 71,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5999909490346909,
+        0.6970682041003153,
+        0.6686787565167134,
+        0.6278754721085231
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 72,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6487788938813739,
+        0.6096157853802044,
+        0.7033344575991998,
+        0.8222582590850916
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 73,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7184520845229809,
+        0.8674574480815367,
+        0.7111767778793971,
+        0.8752524988217787
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 74,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8072299368002198,
+        0.8670180304483934,
+        0.6391771940721406,
+        0.7903988070108674
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 75,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8696582615375519,
+        0.7833438856261117,
+        0.9236179568937847,
+        0.668934040185478
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 76,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.49065778607671906,
+        0.5220444974574177,
+        0.7541593204324062,
+        0.49874481287869543
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 77,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5503592951731249,
+        0.6456427938408322,
+        0.6052953807844056,
+        0.6654289414485295
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 78,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.2610127925872803,
+        0.2917483581437005,
+        0.45383091121912,
+        0.333992600440979
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 79,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5506330091844905,
+        0.7126471543541322,
+        0.8868840028842291,
+        0.8357786064346632
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 80,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7757992222905159,
+        0.7756771551711219,
+        0.7711360710007804,
+        0.78752551227808
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 81,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6896338004332323,
+        0.8443267643451691,
+        0.6366702251964145,
+        0.8206471116705374
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 82,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8415366326059615,
+        0.862368714596544,
+        0.6626062277290556,
+        0.8899250945874623
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 83,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8903727095041957,
+        0.8763353036982673,
+        0.8223919698170253,
+        0.8840929397514888
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 84,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7854576192118905,
+        0.7496754245625602,
+        0.8884712010622025,
+        0.8020096688785336
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 85,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6921313084088839,
+        0.7105285158524146,
+        0.8273906367520492,
+        0.7018881543324544
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 86,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8698653009804812,
+        0.6782079637050629,
+        0.9301529479297724,
+        0.651959811647733
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 87,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8444925722266947,
+        0.9036311081477574,
+        0.8084638299686568,
+        0.6905977229277294
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 88,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6162057510680623,
+        0.6614389576845698,
+        0.6574337995714612,
+        0.8261383053931323
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 89,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.70587167971664,
+        0.8356879289661134,
+        0.540472846139561,
+        0.9363557398319244
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 90,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8270026045766744,
+        0.8610712885856628,
+        0.6577559428082572,
+        0.8054604652253065
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 91,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8130562657659703,
+        0.7242277446720335,
+        0.7030259032662098,
+        0.7178017663267943
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 92,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6781959417793486,
+        0.8921835912125451,
+        0.5968861223922836,
+        0.9680797415120261
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 93,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6976200284229385,
+        0.685957830813196,
+        0.9013104704873902,
+        0.9068064498049873
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 94,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7314123577541776,
+        0.6465593957238727,
+        0.6409904029634264,
+        0.7150097555584378
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 95,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6685220288733642,
+        0.6934663289123111,
+        0.6539896958404117,
+        0.7405138810475667
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 96,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6945014297962189,
+        0.6002763907114665,
+        0.8162867731668733,
+        0.6810791922940148
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 97,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8779356330633163,
+        0.7266211956739426,
+        0.6770907450053427,
+        0.7003720448567317
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 98,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5955461859703064,
+        0.7042092205240176,
+        0.6610731610025351,
+        0.803652632642876
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 99,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7254471778869629,
+        0.49203197725794534,
+        0.6925415554298804,
+        0.6872431561350822
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 100,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8825129408921514,
+        0.75702430414302,
+        0.9036747983523777,
+        0.9680797415120261
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 101,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7809986208875974,
+        0.7460436373949051,
+        0.8158456047375997,
+        0.4970043674111366
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 102,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8661324388601563,
+        0.8983322788368572,
+        0.6480722352862358,
+        0.8928283364935354
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 103,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6488022431731224,
+        0.8459425941109657,
+        0.873591814438502,
+        0.5791835524141788
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 104,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8741236552596092,
+        0.9033799426896232,
+        0.9077443054744175,
+        0.8299387544393539
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 105,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5224258493293416,
+        0.766575076832221,
+        0.6181022984286149,
+        0.678089324098367
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 106,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6431609259711372,
+        0.6445691668325,
+        0.6825241264369752,
+        0.7777456072243777
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 107,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8763776953731265,
+        0.8420622444578579,
+        0.8416948733585221,
+        0.844183936715126
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 108,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6722242717559521,
+        0.5138178237459876,
+        0.7968132843573889,
+        0.6983436833207424
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 109,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.672582137087981,
+        0.6280696367224057,
+        0.8469667615635055,
+        0.9374893148030553
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 110,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5594785646958784,
+        0.6344596925708983,
+        0.6831062336762745,
+        0.8198759215218681
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 111,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6723698534899287,
+        0.4866012632846832,
+        0.6452959974606831,
+        0.5653693865646016
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 112,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8996389921415936,
+        0.646458686225944,
+        0.681644297308392,
+        0.6574554029438231
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 113,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8218705755743113,
+        0.7695022259246219,
+        0.6622873389950166,
+        0.9055021974173459
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 114,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8284833079034633,
+        0.6463698926899168,
+        0.6444608486360974,
+        0.7058567972137377
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 115,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7045838269922469,
+        0.7855994376269254,
+        0.8502958003770221,
+        0.768714363185259
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 116,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.846706751982371,
+        0.5248883048241788,
+        0.7631222559855535,
+        0.860675739745299
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 117,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8771939982067455,
+        0.6105092654625575,
+        0.6022679686546326,
+        0.689010280256088
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 118,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7545189555076992,
+        0.8402950634558995,
+        0.7643464161799505,
+        0.5278605259954929
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 119,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6040533731381099,
+        0.6591552189654775,
+        0.6148733645677567,
+        0.9123760665004903
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 120,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6380915054016643,
+        0.6762124217218823,
+        0.9010815715247935,
+        0.6772383087211185
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 121,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5323880490931598,
+        0.8421626776456833,
+        0.5747513703324578,
+        0.7416847497224808
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 122,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6461192187335756,
+        0.6709989607334137,
+        0.6247646758953731,
+        0.6102272388007906
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 123,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.862368714596544,
+        0.8613349550536701,
+        0.4620236639793103,
+        0.8780521750450134
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 124,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6695319687326748,
+        0.8096003660133907,
+        0.8390386338744844,
+        0.9492666167872292
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 125,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7971886978908018,
+        0.8214290480722081,
+        0.6986085250973701,
+        0.7958474931391802
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 126,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7067296206951141,
+        0.702620841562748,
+        0.6352456841203902,
+        0.8713035150007769
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 127,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.9038254415447062,
+        0.73576254512255,
+        0.7246549937587519,
+        0.829933572221886
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 128,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5864621753042394,
+        0.6676953119727281,
+        0.6866928488016129,
+        0.7227274087759165
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 129,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.9189070612192154,
+        0.7707485684326717,
+        0.8366193824580738,
+        0.6662826529807515
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 130,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8524712628938935,
+        0.6039718141158421,
+        0.7091716280715032,
+        0.6477789282798767
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 131,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.503138554367152,
+        0.6267647676997714,
+        0.49906093220819125,
+        0.8702979194266456
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 132,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8333997204899788,
+        0.7044299526347054,
+        0.8160960376262665,
+        0.651300408773952
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 133,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8221260734966823,
+        0.8471619124923433,
+        0.8394098111561367,
+        0.8733965520347868
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 134,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8575709069317037,
+        0.8237940892577171,
+        0.7918331684036688,
+        0.6210212922758527
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 135,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.506525226614692,
+        0.5068241466175426,
+        0.7121145622088358,
+        0.85198615193367
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 136,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.589866382877032,
+        0.8471918459001341,
+        0.4616694645239756,
+        0.6347051839033763
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 137,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6678914941019483,
+        0.8966167521747676,
+        0.9213011197068475,
+        0.8390694131905383
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 138,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6339236622055371,
+        0.43562622826832986,
+        0.7454627804896411,
+        0.633303834994634
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 139,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8429744216528806,
+        0.6732159049974548,
+        0.7321315937572055,
+        0.7213332338465585
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 140,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7552331081208061,
+        0.716655684205202,
+        0.7231951906130865,
+        0.6828615327294056
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 141,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6999645746416516,
+        0.897258460521698,
+        0.6372921143968899,
+        0.8354953591312682
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 142,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6138968070348103,
+        0.6703889192296908,
+        0.6524497908022668,
+        0.8736238852143288
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 143,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8794662079640797,
+        0.8199407846799919,
+        0.6262716046637959,
+        0.8600725382566452
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 144,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6829350940310038,
+        0.6653616908523772,
+        0.6807386783453134,
+        0.7204163724986407
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 145,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5667848458344287,
+        0.4740975269904504,
+        0.8057051609669412,
+        0.674149548014005
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 146,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8077236960331599,
+        0.6961562570471029,
+        0.6577074734064249,
+        0.48942757194692443
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 147,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8895405707034197,
+        0.7345848662348894,
+        0.7722511254251003,
+        0.6874184426334169
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 148,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6869385060336854,
+        0.676552575495508,
+        0.8303222730755806,
+        0.9437724756343024
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 149,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6576357922620244,
+        0.6047873124480247,
+        0.6971297539197482,
+        0.8294927979057485
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 150,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5637972815470262,
+        0.9269685745239258,
+        0.4061884738504886,
+        0.9087892323732376
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 151,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8358310203660618,
+        0.6245486324032148,
+        0.7871583192185923,
+        0.81276110322638
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 152,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5965023106998868,
+        0.7021726700994704,
+        0.6680948999192979,
+        0.752264506287045
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 153,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8506039061716625,
+        0.8705024399927684,
+        0.9999999957425254,
+        0.8107688363109316
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 154,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6843168934186299,
+        0.7061769879526563,
+        0.7416680575563357,
+        0.91232661225579
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 155,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8482201680541038,
+        0.8528910825649897,
+        0.7348189399792597,
+        0.6788441630510184
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 156,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.690470900800493,
+        0.6328685397903124,
+        0.784732426588352,
+        0.8272192261435769
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 157,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7000994864437315,
+        0.7427315281497108,
+        0.5579222725196318,
+        0.6411728540228473
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 158,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8559104922142896,
+        0.6543493312266138,
+        0.6641915771696303,
+        0.539252922815435
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 159,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7688033832953527,
+        0.7021985455201223,
+        0.8047600880265235,
+        0.7865518639485041
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 160,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6704345461395051,
+        0.7386352729338865,
+        0.8490899069742723,
+        0.6065425798296928
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 161,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8240351442779814,
+        0.6698987533648808,
+        0.6480722352862358,
+        0.8715196241225516
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 162,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7933092209009024,
+        0.7421873188935794,
+        0.8173974320292473,
+        0.7171572687534186
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 163,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.834608324936458,
+        0.9036311081477574,
+        0.8647129461169243,
+        0.8456471317580768
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 164,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5285481783476742,
+        0.7202425037439053,
+        0.6978662495429699,
+        0.6837030190687914
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 165,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8758146207440983,
+        0.8734641298651695,
+        0.6874143663379881,
+        0.6927440481053458
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 166,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8587717950344086,
+        0.6895143217765368,
+        0.7576313614845276,
+        0.7027605623006821
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 167,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7393867975244155,
+        0.519017448479479,
+        0.8125651803086786,
+        0.6853877575351641
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 168,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.594159366356002,
+        0.6915871227780979,
+        0.6052463195390172,
+        0.7117147876156701
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 169,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6571807356344329,
+        0.6907209306955338,
+        0.675978766547309,
+        0.682890812555949
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 170,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5969711500737402,
+        0.6538017416993778,
+        0.8020305771912848,
+        0.8361164746539933
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 171,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6079479224152036,
+        0.688562250799603,
+        0.606783808933364,
+        0.79077589715069
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 172,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8627866059541702,
+        0.5152896723963998,
+        0.5420880629257723,
+        0.5584331087090753
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 173,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6610235480798615,
+        0.8181543560190634,
+        0.6646945890453126,
+        0.6596380099654198
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 174,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.601770003636678,
+        0.793767629989556,
+        0.6569405065642463,
+        0.6819644868373871
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 175,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6533964524666469,
+        0.6320083124770058,
+        0.6424321581919987,
+        0.7339407658347716
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 176,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6600948315527704,
+        0.6608824845817354,
+        0.8436512904507774,
+        0.7871673554182053
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 177,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7945479208772832,
+        0.912701284343546,
+        0.8880199498750947,
+        0.659498973025216
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 178,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8694117761084011,
+        0.4887451082468033,
+        0.6663662162091997,
+        0.6370423117445575
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 179,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8631268617781725,
+        0.6975113443202443,
+        0.7949410941113125,
+        0.604711287551456
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 180,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.9057142372642245,
+        0.6846044013897579,
+        0.8707547634840012,
+        0.8465554852570807
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 181,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6526165637705061,
+        0.7967507039958781,
+        0.6376588696406947,
+        0.7989293729717082
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 182,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6857228522690443,
+        0.7095218805166391,
+        0.6917313652542921,
+        0.6939572984209428
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 183,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.9005436653440648,
+        0.8217737187038768,
+        0.6871624514460564,
+        0.7035924156124775
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 184,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8837409572941917,
+        0.7016766377621226,
+        0.8650803278599466,
+        0.5731738832863895
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 185,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6379536026053958,
+        0.8156311024319042,
+        0.8775631880218333,
+        0.6422759940226872
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 186,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8440286706794392,
+        0.813883245668628,
+        0.7962847385894168,
+        0.7990023493766785
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 187,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5482060658660801,
+        0.8180629483291081,
+        0.8641440623572895,
+        0.653579664727052
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 188,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.9001378076417106,
+        0.6769422590732574,
+        0.8558788299560547,
+        0.8539573826960155
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 189,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8298336645322186,
+        0.46266626165463376,
+        0.46576708325972926,
+        0.5465859960425984
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 190,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7266211956739426,
+        0.7170221913032807,
+        0.7274627674084444,
+        0.7627963251792468
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 191,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6895539852289053,
+        0.7968132843573889,
+        0.6835153549909592,
+        0.8017429620027542
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 192,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6467795330617163,
+        0.8531730811704289,
+        0.830120018937371,
+        0.8382003354755315
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 193,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6757181642784013,
+        0.6339177282320129,
+        0.4425183970194596,
+        0.8018928803503513
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 194,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.4240880373578805,
+        0.696333282523685,
+        0.5305621583353389,
+        0.8455701672605106
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 195,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8330278884280812,
+        0.8369353332302787,
+        0.8506682704795491,
+        0.6039144227902095
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 196,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7291164495624028,
+        0.6798841423458524,
+        0.7776374766095118,
+        0.905475302176042
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 197,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5436619154431603,
+        0.8218794385592143,
+        0.683395328430029,
+        0.49940733205188403
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 198,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7754269641908732,
+        0.8235791921615601,
+        0.6379569007290734,
+        0.9087984534827146
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 199,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6043221197194524,
+        0.7544741027057171,
+        0.8276168331503868,
+        0.7467322234924023
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 200,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8147350549697876,
+        0.7010798570182588,
+        0.8721675787653242,
+        0.8696338630148343
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 201,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8395739112581526,
+        0.9414111035210746,
+        0.663229338824749,
+        0.8607555563960756
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 202,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8242000290615992,
+        0.8137709647417068,
+        0.8051339255815202,
+        0.6985554047502004
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 203,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.9239356943539211,
+        0.8387469798326492,
+        0.8774021938443184,
+        0.8512603108372008
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 204,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8524469307490757,
+        0.568205325440927,
+        0.45260398663007295,
+        0.5431082329966805
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 205,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7360712822813253,
+        0.8104514852166176,
+        0.7008938193321228,
+        0.6648046291536756
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 206,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8489812619306825,
+        0.693710061411063,
+        0.8449113098057833,
+        0.8580774542960253
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 207,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7693393018383246,
+        0.6486577631698714,
+        0.852583648128943,
+        0.7251738573496158
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 208,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8363195838672774,
+        0.700731047325664,
+        0.6895070249835651,
+        0.7867648473807743
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 209,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7761691138148308,
+        0.5975528541538451,
+        0.704050189918942,
+        0.784161197190935
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 210,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6798841423458524,
+        0.6069699807299508,
+        0.4554793949310596,
+        0.6001341922415627
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 211,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8814675999539239,
+        0.9219706963215556,
+        0.8439758590289524,
+        0.7025783277220197
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 212,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8128645748577334,
+        0.8400313366543163,
+        0.6700032088491652,
+        0.8716266737742857
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 213,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6685961667034361,
+        0.8744295282023293,
+        0.8703328094312123,
+        0.8482923614127296
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 214,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6951832506391737,
+        0.8750364929437637,
+        0.904910683631897,
+        0.8449766529457909
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 215,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.51199256290089,
+        0.8723274449507396,
+        0.9055664598941803,
+        0.7211043788836553
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 216,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8014589107849381,
+        0.7682391479611397,
+        0.7155642337523974,
+        0.6644049699489887
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 217,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6347632966935635,
+        0.8994285437193784,
+        0.8479305854575201,
+        0.8002135889096693
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 218,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8515120812437751,
+        0.6448095449142985,
+        0.6889216916428672,
+        0.8874020115895704
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 219,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8527753267969405,
+        0.9126579804079873,
+        0.5575904304330999,
+        0.8512603108372008
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 220,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5201950642195614,
+        0.5306878726590764,
+        0.6612534556123946,
+        0.6684334004918735
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 221,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5622505464337089,
+        0.6031779439912902,
+        0.6509168843428295,
+        0.649643292857541
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 222,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5249367559498006,
+        0.824394727391856,
+        0.6498773685759969,
+        0.5694836737080053
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 223,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6461570709943771,
+        0.9026754136596408,
+        0.7024736503760021,
+        0.6386262906922234
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 224,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.9029756777665832,
+        0.7413201114306083,
+        0.6590574685898092,
+        0.7927778336134824
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 225,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6458393004205492,
+        0.7804372188719836,
+        0.9144863526929509,
+        0.8630108061161909
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 226,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.815081994732221,
+        0.7371065106529455,
+        0.5382235653021119,
+        0.6925278283082522
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 227,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7026615051122812,
+        0.7849583365023136,
+        0.6514906831658803,
+        0.6647851295196093
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 228,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6725334177414577,
+        0.6914252423577838,
+        0.714804626428164,
+        0.7004272904660966
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 229,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5590288510376757,
+        0.8192645226206099,
+        0.6826185824142562,
+        0.9215598595993859
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 230,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5473109510811893,
+        0.8984710554281871,
+        0.7443630721639185,
+        0.697154591862972
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 231,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7369354183857257,
+        0.8282092308456248,
+        0.6977875163921943,
+        0.7052221195055888
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 232,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7022974875110846,
+        0.5263863293962046,
+        0.8186818887790044,
+        0.7501565149197211
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 233,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6411044788029459,
+        0.8394810089043209,
+        0.534051005135883,
+        0.893227511218616
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 234,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6460008836454816,
+        0.8990735816104072,
+        0.8312361655490739,
+        0.6470449318488438
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 235,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.44915296997015297,
+        0.7610715373474009,
+        0.6302744110425313,
+        0.6356684654951096
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 236,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.866866939834186,
+        0.8819938834224429,
+        0.8866223799330848,
+        0.5456186546520754
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 237,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8199800909920172,
+        0.8325489027933641,
+        0.5974140589435895,
+        0.869681222194975
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 238,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.9026940656559808,
+        0.6044786290989982,
+        0.5393288176168095,
+        0.6562944915559557
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 239,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6241226287351714,
+        0.7475538838368196,
+        0.7819159058007327,
+        0.8625028919089924
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 240,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5012384470213543,
+        0.474456039071083,
+        0.6326834791236453,
+        0.8342560125248772
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 241,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.788239447907968,
+        0.6423106458452013,
+        0.6572931449000652,
+        0.8475249856710434
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 242,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6445691668325,
+        0.6096058678295877,
+        0.6433889973494742,
+        0.626054186373949
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 243,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6494479899605115,
+        0.893654642360551,
+        0.8871333109480994,
+        0.8464561785970415
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 244,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5286471166393973,
+        0.47642403497145724,
+        0.8481880234820502,
+        0.8975578567811421
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 245,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8470893991844994,
+        0.8578472605773381,
+        0.8096131735614368,
+        0.8299719212310654
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 246,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6388755937417347,
+        0.5728536061942577,
+        0.6776837176746793,
+        0.8103629520961216
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 247,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6617929240067799,
+        0.6062100107471149,
+        0.7743239934955324,
+        0.6528617789347966
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 248,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7118468250219638,
+        0.56269962543791,
+        0.6965492866360224,
+        0.8341129799683888
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 249,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5721374472433871,
+        0.511241658844731,
+        0.540810962292281,
+        0.5481891381469639
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 250,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8125677745450627,
+        0.7023847301801045,
+        0.8078290020877665,
+        0.8483257286927917
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 251,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8202944804321636,
+        0.8540011441165751,
+        0.7021985455201223,
+        0.8141117146746679
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 252,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7770700414072383,
+        0.821487115865404,
+        0.6079095602035522,
+        0.7252335353539541
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 253,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5485753620212728,
+        0.7174602792813227,
+        0.5401499298485843,
+        0.8317792584498723
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 254,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7814412010212739,
+        0.5544355322014202,
+        0.5282255925915458,
+        0.6999431951687887
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 255,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7617865513478006,
+        0.6246847841474745,
+        0.6181999088989364,
+        0.7937931258763586
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 256,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.626054186373949,
+        0.7696474579473337,
+        0.7457311344998223,
+        0.5934997238218784
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 257,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6973058498568006,
+        0.622651230957773,
+        0.7619577921353854,
+        0.6853632313700823
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 258,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.71286095564182,
+        0.7358632775453421,
+        0.2636346055401696,
+        0.5361689241095022
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 259,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6539803552958701,
+        0.8504724885736192,
+        0.8154711286936487,
+        0.6598422916399108
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 260,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8363007402845791,
+        0.6634066336684756,
+        0.7787813086594855,
+        0.806866395686354
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 261,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8834601193666458,
+        0.6707511279318068,
+        0.6679006202353371,
+        1.0
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 262,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6665051447657439,
+        0.6657481342554092,
+        0.7451244569741763,
+        0.8306840116327459
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 263,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6310229781601164,
+        0.7202425037439053,
+        0.7978371571410786,
+        0.7996210381388664
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 264,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6927059706714418,
+        0.8479771656649453,
+        0.9439322107604572,
+        0.8824323202882495
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 265,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6605583868092961,
+        0.6653616908523772,
+        0.7062445059418678,
+        0.6307149363888634
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 266,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.9363557398319244,
+        0.8963749259710312,
+        0.8887965977191925,
+        0.814976019518716
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 267,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.66051800797383,
+        0.6517641751302613,
+        0.8310965536670252,
+        0.8975748121738434
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 268,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8430724889039993,
+        0.608843551741706,
+        0.6192479862107171,
+        0.5568755214864558
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 269,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7035348266363144,
+        0.8655452387673515,
+        0.8501207679510117,
+        0.8521676063537598
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 270,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8628618717193604,
+        0.6516787972715166,
+        0.878459136400904,
+        0.743501212980066
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 271,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8444248959422112,
+        0.6480247833662562,
+        0.821927273138003,
+        0.8198296949267387
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 272,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7524584382772446,
+        0.747548334300518,
+        0.7551531009376049,
+        0.7288942702114583
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 273,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7964842652281126,
+        0.5666126595302061,
+        0.7017386235734996,
+        0.6597912626770827
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 274,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.684623670246866,
+        0.8854110315442085,
+        0.6555426749918196,
+        0.5764221535487608
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 275,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5447596650231968,
+        0.5140942416407845,
+        0.6445424233873684,
+        0.7954665763037545
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 276,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7088873821955461,
+        0.9070088335058906,
+        0.7360951545146796,
+        0.8347192494706674
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 277,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6421785056591034,
+        0.8154352222170149,
+        0.8790761094008174,
+        0.8578273499650615
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 278,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8528910825649897,
+        0.7284614736071,
+        0.7171259006628623,
+        0.7613223229463284
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 279,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8112630833472525,
+        0.6319771458705266,
+        0.7441099296723093,
+        0.8398694662111146
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 280,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6544573232531548,
+        0.8935861811041832,
+        0.6624562276734246,
+        0.6772601770030128
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 281,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8393582478165627,
+        0.7734396351235253,
+        0.912490018776485,
+        0.8866485570158277
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 282,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6620361134409904,
+        0.651464530163341,
+        0.7956671789288521,
+        0.5277333869175478
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 283,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7852986055341634,
+        0.7901155840266835,
+        0.751623694713299,
+        0.6993434119683046
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 284,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.695068198773596,
+        0.3896614809830984,
+        0.6429017086823781,
+        0.8427847655756133
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 285,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7232641824162923,
+        0.8246892270716754,
+        0.8789563422853297,
+        0.638839455942313
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 286,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6728813126683235,
+        0.8465875887445041,
+        0.8459988747324263,
+        0.7522393273455756
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 287,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8580716607922858,
+        0.6397624413172405,
+        0.6947929668757651,
+        0.8704622049223293
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 288,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6836747767833563,
+        0.48831827532161365,
+        0.6950393694524581,
+        0.6760904370592191
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 289,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7198895175869648,
+        0.7009972590539191,
+        0.6854194692439504,
+        0.8738322501832789
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 290,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7983912788331509,
+        0.6830200321144528,
+        0.6936543418301476,
+        0.8166829187955176
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 291,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6897354705466164,
+        0.9016623433147158,
+        0.8342717034476144,
+        0.6990823215908475
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 292,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7781587775264467,
+        0.8529381283691951,
+        0.9049282627446311,
+        0.9542375100510461
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 293,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6709150754743152,
+        0.8506479039788246,
+        0.7896955290010997,
+        0.8223844191857747
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 294,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6112425592210557,
+        0.7734706465687071,
+        0.6467795330617163,
+        0.8447021224669048
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 295,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6965314786021526,
+        0.7336817519629704,
+        0.7352731101788007,
+        0.6355808364848297
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 296,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8224251672625542,
+        0.7954020965844393,
+        0.7289975918829441,
+        0.7904887069016695
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 297,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5722842568700963,
+        0.7030800047975321,
+        0.691224625477424,
+        0.825671815375487
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 298,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8954205960035324,
+        0.7219178298344979,
+        0.7160833825667698,
+        0.7495736961181347
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 299,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6600267787774403,
+        0.8919365446675908,
+        0.8804014074531469,
+        0.9301529479297724
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 300,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6904238909482956,
+        0.44176685294279683,
+        0.8215039626640432,
+        0.5972600738207499
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 301,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8082762875340201,
+        0.6505973825852076,
+        0.7273374268641839,
+        0.833041178909215
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 302,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7755098640918732,
+        0.7024858130349053,
+        0.8182409690185026,
+        0.7816355736418203
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 303,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7805652063001286,
+        0.6088094562292099,
+        0.883101230317896,
+        0.7830386649478566
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 304,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8739436709068038,
+        0.679433630572425,
+        0.889291684735905,
+        0.7012921637958951
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 305,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.40481278051932656,
+        0.5619071910255833,
+        0.41058725317319233,
+        0.5504670695346945
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 306,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7987461652268063,
+        0.8739176771857522,
+        0.81907653469931,
+        0.8677678236907178
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 307,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6479734844631619,
+        0.6563434054454167,
+        0.7183057190133975,
+        0.6429500066571765
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 308,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6778972380691104,
+        0.8190777803009206,
+        0.6812415967384975,
+        0.7152250086267788
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 309,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7736516445875168,
+        0.8148684698072347,
+        0.6025695618655946,
+        0.8309558345512911
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 310,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8702979194266456,
+        0.506560664285313,
+        0.6445882775717311,
+        0.8039107461060797
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 311,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8151098628129279,
+        0.8233198076486588,
+        0.8495782337018422,
+        0.8768117108515331
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 312,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5405633747577667,
+        0.7273449496581004,
+        0.8941862682501475,
+        0.8421398679415385
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 313,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8032145776918956,
+        0.9657888242176601,
+        0.6033692840072844,
+        0.6615223917696211
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 314,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8225512179461393,
+        0.6950541820663672,
+        0.8410353349013762,
+        0.6241353890962071
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 315,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.680397493334917,
+        0.835722596446673,
+        0.6689673186494753,
+        0.7837072663447436
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 316,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8116404082287442,
+        0.6504591819312837,
+        0.8077131658792496,
+        0.6411109169324238
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 317,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6446111111177338,
+        0.534253944050182,
+        0.577424169941382,
+        0.38486257394154866
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 318,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.42646058897177375,
+        0.44603691014804336,
+        0.5372666057787443,
+        0.509137988482651
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 319,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7160833825667698,
+        0.8892795784132821,
+        0.5310031297531994,
+        0.8520688201699937
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 320,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8458393535443715,
+        0.661766382555167,
+        0.516765452244065,
+        0.5457330711863257
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 321,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7128962094967182,
+        0.9061641022562981,
+        0.8671574944799596,
+        0.8969384255734357
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 322,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7075321015257101,
+        0.7913960297902425,
+        0.8867222050825755,
+        0.8224190215269724
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 323,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8441711525831903,
+        0.8130115440913609,
+        0.5201252719218081,
+        0.8918322856937136
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 324,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8833298299993787,
+        0.8705746595348631,
+        0.4526359158066603,
+        0.77095848854099
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 325,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7820417352698066,
+        0.724677827495795,
+        0.7003527714146508,
+        0.7565679561633329
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 326,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8817739269950173,
+        0.6620361134409904,
+        0.7007020579444038,
+        0.8928191634741697
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 327,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7608584727232273,
+        0.7081271134890043,
+        0.6589456859689493,
+        0.2917483581437005
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 328,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6473953483833207,
+        0.6852517558468713,
+        0.4480410006183845,
+        0.8399588572127479
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 329,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.5049701289019801,
+        0.5036723241209984,
+        0.49094751748171717,
+        0.504515404728326
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 330,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7924711121754213,
+        0.6722242717559521,
+        0.6185948183139165,
+        0.8645198087800633
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 331,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.843222014605999,
+        0.7059127062559127,
+        0.6105220903952917,
+        0.835557687011632
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 332,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.9026754136596408,
+        0.6536897561616368,
+        0.6411990548173587,
+        0.5161585753614253
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 333,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6709989607334137,
+        0.7383801604692752,
+        0.8257369629361413,
+        0.6819737943319174
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 334,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6710072452059159,
+        0.6968052880122111,
+        0.8358310203660618,
+        0.6116750498612722
+      ],
+      "ranks": [
+        3.0,
+        2.0,
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 335,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8116368043579554,
+        0.6264923224846521,
+        0.6787819842497508,
+        0.790039144894656
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 336,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7057184643215604,
+        0.6162057510680623,
+        0.48592178252610296,
+        0.7738987292562212
+      ],
+      "ranks": [
+        2.0,
+        3.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 337,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8926243707537651,
+        0.6999265402555466,
+        0.5184554268013347,
+        0.8500372299126217
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 338,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7060692608356476,
+        0.7451342708534665,
+        0.6567582214872043,
+        0.6251632466912269
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 339,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6005795066555342,
+        0.7282336050501237,
+        0.7927910800684582,
+        0.7197423663276892
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 340,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8458393535443715,
+        0.8494729697704315,
+        0.8236284479498863,
+        0.8054233810731343
+      ],
+      "ranks": [
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 341,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.839619841426611,
+        0.6295986237625282,
+        0.6731703645653195,
+        0.6898277054230373
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 342,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8371270249287287,
+        0.7391652189768277,
+        0.5406752824783325,
+        0.8301212002833684
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 343,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6327658166488012,
+        0.4851916025464351,
+        0.7569266382385702,
+        0.7017386235734996
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 344,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6241377906666862,
+        0.4884216053919359,
+        0.6514952050315009,
+        0.6861614651150174
+      ],
+      "ranks": [
+        3.0,
+        4.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 345,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6379106450412009,
+        0.8047280284491453,
+        0.6156002701156669,
+        0.6510458580321736
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 346,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6742855069728998,
+        0.7651994262750332,
+        0.8142442479729652,
+        0.8062991608272899
+      ],
+      "ranks": [
+        4.0,
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 347,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.7977374602447856,
+        0.5810601502656937,
+        0.6290664101640384,
+        0.8653031499548391
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 348,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6896149400207732,
+        0.8429469359772546,
+        0.6587895693050491,
+        0.8234188450234277
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 349,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8229219423873084,
+        0.6605085788501633,
+        0.7242277446720335,
+        0.6467059262924724
+      ],
+      "ranks": [
+        1.0,
+        3.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 350,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.46559641223687387,
+        0.6784329613049824,
+        0.654595859348774,
+        0.6044672297106849
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 351,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6259288969967101,
+        0.810720180245963,
+        0.6658225374089347,
+        0.6898756855063968
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 352,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6744321924116876,
+        0.8204872547225519,
+        0.733924110348408,
+        0.7947496920824051
+      ],
+      "ranks": [
+        4.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 353,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8012814802281997,
+        0.635303720831871,
+        0.47480525534886575,
+        0.4691147936078218
+      ],
+      "ranks": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "sample_index": 354,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8468835855072194,
+        0.7035790019565158,
+        0.8807275813411582,
+        0.7993041127920151
+      ],
+      "ranks": [
+        2.0,
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 355,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8460450832332884,
+        0.504515404728326,
+        0.6994379444254769,
+        0.834542592721326
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 356,
+      "category": "",
+      "correct_answer": 0,
+      "predicted_answer": 0,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.859928042373874,
+        0.6405448127124045,
+        0.6514932960271835,
+        0.6707507123549779
+      ],
+      "ranks": [
+        1.0,
+        4.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "sample_index": 357,
+      "category": "",
+      "correct_answer": 2,
+      "predicted_answer": 2,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6619620786772834,
+        0.8319091562713896,
+        0.9347075309072223,
+        0.741364479996264
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "sample_index": 358,
+      "category": "",
+      "correct_answer": 3,
+      "predicted_answer": 3,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.8042070695332119,
+        0.873371041246823,
+        0.8243712772216116,
+        0.9105239382811955
+      ],
+      "ranks": [
+        4.0,
+        2.0,
+        3.0,
+        1.0
+      ]
+    },
+    {
+      "sample_index": 359,
+      "category": "",
+      "correct_answer": 1,
+      "predicted_answer": 1,
+      "target_keys": [
+        "target1",
+        "target2",
+        "target3",
+        "target4"
+      ],
+      "scores": [
+        0.6774298399686813,
+        0.8173821293390714,
+        0.6976523399353027,
+        0.6427873898711469
+      ],
+      "ranks": [
+        3.0,
+        1.0,
+        2.0,
+        4.0
+      ]
+    }
+  ]
+}

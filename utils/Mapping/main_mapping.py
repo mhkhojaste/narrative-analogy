@@ -170,7 +170,7 @@ def fit_mahalanobis_from_dict(embedding_dict):
 
 
 
-def record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, category):
+def record_spearman_sample( spearman_dict, index, total_scores, target_keys, correct_answer, predicted_answer, category):
     scores = np.asarray(total_scores, dtype=np.float64)
 
     if scores.ndim != 1:
@@ -188,8 +188,9 @@ def record_spearman_sample(spearman_dict, index, total_scores, target_keys, corr
 
     spearman_dict[int(index)] = {
         "sample_index": int(index),
-        "category": category,  
+        "category": category,
         "correct_answer": int(correct_answer),
+        "predicted_answer": int(predicted_answer),
         "target_keys": list(target_keys),
         "scores": [
             float(score) if np.isfinite(score) else None
@@ -287,15 +288,15 @@ def Greedy_mapping(main_data, main_units, embedding_model, nli_model, nli_token,
 
             total_scores.append(current_total_score)
 
-        if args.config.get("spearman", False):
-            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, category)
-
         max_score = max(total_scores)
         max_indices = [i for i, score in enumerate(total_scores) if score == max_score]
         if len(max_indices) > 1:
             tie_count += 1
         max_index = random.choice(max_indices)
         y_pred.append(max_index)
+
+        if args.config.get("spearman", False):
+            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, max_index, category)
 
         if args.dataset == "ARN" and y_true[-1] == y_pred[-1]:
             category_dict[category] += 1
@@ -465,8 +466,6 @@ def Linear_mapping(main_data, main_units, embedding_model, nli_model, nli_token,
         assert len(total_scores) == len(target_keys), f"Missing target scores at sample {index}"
         assert np.all(np.isfinite(total_scores)), f"Invalid candidate scores at sample {index}"
 
-        if args.config.get("spearman", False):
-            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, category)
 
         max_score = max(total_scores)
         max_indices = [i for i, score in enumerate(total_scores) if score == max_score]
@@ -477,6 +476,9 @@ def Linear_mapping(main_data, main_units, embedding_model, nli_model, nli_token,
 
         max_index = random.choice(max_indices)
         y_pred.append(max_index)
+
+        if args.config.get("spearman", False):
+            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, max_index, category)
     
         if args.dataset == "ARN" and y_true[-1] == y_pred[-1]:
             assert category in category_dict, f"Unknown category '{category}' at sample {index}"
@@ -649,8 +651,6 @@ def Role_constrained_mapping(main_data, main_units, main_arc_units, embedding_mo
 
         valid_scores = [score for score in total_scores if np.isfinite(score)]
 
-        if args.config.get("spearman", False):
-            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, category)
 
         if not valid_scores:
             empty_sample_mappings += 1
@@ -663,6 +663,8 @@ def Role_constrained_mapping(main_data, main_units, main_arc_units, embedding_mo
             max_index = random.choice(max_indices)
 
         y_pred.append(max_index)
+        if args.config.get("spearman", False):
+            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, max_index, category)
 
         if args.dataset == "ARN" and y_true[-1] == y_pred[-1]:
             category_dict[category] += 1
@@ -816,8 +818,6 @@ def Global_assignment_mapping(main_data, main_units, embedding_model, nli_model,
         if not valid_scores:
             raise ValueError(f"No valid target scores at sample {index}.")
 
-        if args.config.get("spearman", False):
-            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, category)
 
         max_score = max(total_scores)
         max_indices = [i for i, score in enumerate(total_scores) if score == max_score]
@@ -825,7 +825,10 @@ def Global_assignment_mapping(main_data, main_units, embedding_model, nli_model,
         if len(max_indices) > 1:
             tie_count += 1
 
-        y_pred.append(random.choice(max_indices))
+        max_index = random.choice(max_indices)
+        y_pred.append(max_index)
+        if args.config.get("spearman", False):
+            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, max_index, category)
 
         if args.dataset == "ARN" and y_true[-1] == y_pred[-1]:
             category_dict[category] += 1
@@ -1431,8 +1434,6 @@ def GED_mapping(main_data, main_events, main_conceptual, main_evaluative, main_a
         if not valid_scores:
             raise ValueError(f"No valid GED target scores at sample {index}.")
 
-        if args.config.get("spearman", False):
-            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, category)
 
         max_score = max(total_scores)
         max_indices = [i for i, score in enumerate(total_scores) if score == max_score]
@@ -1440,7 +1441,10 @@ def GED_mapping(main_data, main_events, main_conceptual, main_evaluative, main_a
         if len(max_indices) > 1:
             tie_count += 1
 
-        y_pred.append(random.choice(max_indices))
+        max_index = random.choice(max_indices)
+        y_pred.append(max_index)
+        if args.config.get("spearman", False):
+            record_spearman_sample(spearman_dict, index, total_scores, target_keys, correct_answer, max_index, category)
 
         if args.dataset == "ARN" and y_true[-1] == y_pred[-1]:
             category_dict[category] += 1

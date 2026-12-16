@@ -173,78 +173,59 @@ def annotate_matrix(ax, matrix):
             )
 
 
-def main():
-    mapping_rankings = {
-        "MCQ": load_rankings("MCQ", MAPPING_SETTINGS),
-        "ARN": load_rankings("ARN", MAPPING_SETTINGS),
-    }
-    scoring_rankings = {
-        "MCQ": load_rankings("MCQ", SCORING_SETTINGS),
-        "ARN": load_rankings("ARN", SCORING_SETTINGS),
-    }
+def main(arn_far_only=False):
+
+    benchmarks = ["ARN Far"] if arn_far_only else BENCHMARKS
+    datasets = ["ARN"] if arn_far_only else ["MCQ", "ARN"]
+
+    if arn_far_only:
+        scoring_settings = [("Cosine" if scoring == "cosine" else label, scoring, mapping) for label, scoring, mapping in SCORING_SETTINGS if scoring != "cosine_modernbert"]
+    else:
+        scoring_settings = SCORING_SETTINGS
+
+    mapping_rankings = {dataset: load_rankings(dataset, MAPPING_SETTINGS) for dataset in datasets}
+    scoring_rankings = {dataset: load_rankings(dataset, scoring_settings) for dataset in datasets}
 
     experiments = [
-        (
-            "Mapping algorithms",
-            "NLI fixed",
-            mapping_rankings,
-        ),
-        (
-            "Scoring functions",
-            "Global optimization fixed",
-            scoring_rankings,
-        ),
+        ("Mapping algorithms", "NLI fixed", mapping_rankings),
+        ("Scoring functions", "Global optimization fixed", scoring_rankings),
     ]
 
-    figure, axes = plt.subplots(
-        2,
-        3,
-        figsize=(19, 11),
-        constrained_layout=True,
-    )
+    if arn_far_only:
+        figure, axes = plt.subplots(1, 2, figsize=(12, 5.5), constrained_layout=True, squeeze=False)
+    else:
+        figure, axes = plt.subplots(2, 3, figsize=(19, 11), constrained_layout=True, squeeze=False)
+
     normalization = TwoSlopeNorm(vmin=-1.0, vcenter=0.0, vmax=1.0)
     color_map = plt.get_cmap("RdBu")
     panel_letters = iter("abcdef")
     image = None
 
-    matrix_output_dir = RANKING_DIR / "qwen_matrices"
+    matrix_output_dir = RANKING_DIR / ("qwen_matrices_arn_far" if arn_far_only else "qwen_matrices")
     matrix_output_dir.mkdir(parents=True, exist_ok=True)
 
     for row, (experiment_name, fixed_component, rankings) in enumerate(experiments):
-        for column, benchmark in enumerate(BENCHMARKS):
+        for column, benchmark in enumerate(benchmarks):
+
             dataset = "MCQ" if benchmark == "MCQ" else "ARN"
-            labels, matrix, observation_count = correlation_matrix(
-                rankings[dataset],
-                benchmark,
-            )
 
-            matrix_filename = (
-                f"{experiment_name.lower().replace(' ', '_')}__"
-                f"{benchmark.lower().replace(' ', '_')}.csv"
-            )
-            pd.DataFrame(matrix, index=labels, columns=labels).to_csv(
-                matrix_output_dir / matrix_filename
-            )
+            labels, matrix, observation_count = correlation_matrix(rankings[dataset], benchmark)
 
-            ax = axes[row, column]
+            matrix_filename = f"{experiment_name.lower().replace(' ', '_')}__{benchmark.lower().replace(' ', '_')}.csv"
+
+            pd.DataFrame(matrix, index=labels, columns=labels).to_csv(matrix_output_dir / matrix_filename)
+
+            ax = axes[0, row] if arn_far_only else axes[row, column]
+
             image = ax.imshow(matrix, cmap=color_map, norm=normalization)
-            ax.set_xticks(
-                range(len(labels)),
-                labels,
-                rotation=35,
-                ha="right",
-            )
+
+            ax.set_xticks(range(len(labels)), labels, rotation=35, ha="right")
             ax.set_yticks(range(len(labels)), labels)
-            ax.set_title(
-                f"({next(panel_letters)}) {benchmark}\n"
-                f"{experiment_name}; {fixed_component}",
-                fontweight="bold",
-                pad=12,
-            )
-            ax.set_xlabel(
-                f"{observation_count:,} aligned candidate ranks",
-                fontsize=9,
-            )
+
+            ax.set_title(f"({next(panel_letters)}) {benchmark}\n{experiment_name}; {fixed_component}", fontweight="bold", pad=12)
+
+            ax.set_xlabel(f"{observation_count:,} aligned candidate ranks", fontsize=9)
+
             annotate_matrix(ax, matrix)
 
             for spine in ax.spines.values():
@@ -252,15 +233,14 @@ def main():
 
     colorbar = figure.colorbar(image, ax=axes, shrink=0.82, pad=0.02)
     colorbar.set_label("Spearman rank correlation ($\\rho$)")
-    figure.suptitle(
-        "Qwen3-8B: rank agreement across configurations\n"
-        "Input representation: Conceptual + Evaluative",
-        fontsize=17,
-        fontweight="bold",
-    )
 
-    output_png = RANKING_DIR / "qwen_spearman_six_matrices.png"
-    output_pdf = RANKING_DIR / "qwen_spearman_six_matrices.pdf"
+    figure.suptitle("Qwen3-8B: rank agreement across configurations\nInput representation: Conceptual + Evaluative", fontsize=17, fontweight="bold")
+
+    output_name = "qwen_spearman_arn_far" if arn_far_only else "qwen_spearman_six_matrices"
+
+    output_png = RANKING_DIR / f"{output_name}.png"
+    output_pdf = RANKING_DIR / f"{output_name}.pdf"
+
     figure.savefig(output_png, dpi=300, bbox_inches="tight", facecolor="white")
     figure.savefig(output_pdf, bbox_inches="tight", facecolor="white")
     plt.close(figure)
@@ -271,4 +251,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--arn-far-only", action="store_true")
+    args = parser.parse_args()
+
+    main(arn_far_only=args.arn_far_only)

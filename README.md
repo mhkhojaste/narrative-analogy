@@ -1,431 +1,162 @@
-# narrative-analogy
+# YARN · Analogical Reasoning in Narratives
 
-python main.py --dataset dataset_name --model model_name --task "unit_extraction" --unit 
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "unit_extraction" --unit "events"
+**Enhancing Structural Mapping with LLM-derived Abstractions for Analogical Reasoning in Narratives**
 
+Mohammadhossein Khojasteh · Yifan Jiang · Stefano De Giorgis · Frank van Harmelen · Filip Ilievski
 
-python main.py --dataset dataset_name --model model_name --task "abstraction_extractionX" --unit unit_name
+[![Paper](https://img.shields.io/badge/arXiv-2603.29997-b31b1b.svg)](https://arxiv.org/abs/2603.29997)
 
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "timeline_extraction" --unit "events"
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "conceptual_abstraction_level0" --unit "events"
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "conceptual_abstraction_level1" --unit "events"
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "evaluative_abstraction" --unit "events"
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "arc_abstraction" --unit "events"
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "stage_abstraction" --unit "events"
+[Quick start](#quick-start) · [Generate representations](#generate-representations) · [Mapping options](#mapping-options) · [LLM baselines](#llm-baselines) · [Repository layout](#repository-layout) · [Citation](#citation)
 
+## Overview
 
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "cosine" --global_map "Greedy" --config '{"version": 1, "top_output": 3}'
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "conceptual1" --scoring_method "cosine" --global_map "Greedy" --config '{"version": 9, "top_output": 3, "text_modify": "only_root"}'
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "conceptual1" --scoring_method "cosine" --global_map "Greedy" --config '{"version": 11, "top_output": 3}'
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "conceptual1" --scoring_method "cosine" --global_map "Greedy" --config '{"version": 13, "top_output": 3, "text_modify": "split"}'
+Given a base story and several candidates, YARN selects the candidate with the strongest analogy to the base. It uses an LLM to extract event phrases and generate abstractions **for each story independently**. The mapping component then compares the base and candidate representations, producing an alignment and a score for each candidate. You can change the input representation, scoring function, or mapping algorithm without regenerating the other components.
 
+## Quick start
 
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "conceptual0_evaluative" --scoring_method "cosine" --global_map "Greedy" --config '{"version": 15, "top_output": 3, "text_modify": "only_root"}'
+Run the commands below from the repository root. Start with the included event and abstraction caches to run a mapping experiment without calling the generative LLM again.
 
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "stage" --scoring_method "cosine" --global_map "Greedy" --config '{"version": 21, "top_output": 3}'
+### Install dependencies
 
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "stage_arc" --scoring_method "cosine" --global_map "Greedy" --config '{"version": 23, "top_output": 3}'
+The experiment scripts used Python 3.11. Use a CUDA-compatible PyTorch/vLLM environment to generate representations locally with Qwen or Llama. Mapping loads the Hugging Face scoring models, so the first run needs access to their weights unless they are already cached.
 
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install vllm torch transformers sentence-transformers numpy pandas scipy scikit-learn networkx hungarian-algorithm matplotlib tqdm requests openai google-genai
+```
 
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "cosine" --global_map "Greedy" --config '{"version": 1, "top_output": 3}'
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "cosine_modernbert" --global_map "Greedy" --config '{"version": 1, "top_output": 3}'
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "mahalanobis" --global_map "Greedy" --config '{"version": 1, "top_output": 3}'
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "Greedy" --config '{"version": 1, "top_output": 3}'
+The shared model helper reads `../config.json` relative to the repository root, even when running from cached representations. Create that file outside the repository with these two fields. Replace `openai_key` with your own key **only** if you are making GPT-4o calls. To download the gated Llama weights, request access on Hugging Face and authenticate in your environment. Keep real credentials out of version control.
 
------
+```json
+{
+  "openai_key": "",
+  "huggingface_key": ""
+}
+```
 
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 168, "top_output": 3}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 168, "top_output": 2}'
+### Run a mapping experiment
 
+This example aligns ARN narratives using Qwen's cached event phrases, conceptual abstractions, and evaluative labels. It uses cosine scoring and the role-constrained mapper.
 
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 169, "top_output": 3}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 169, "top_output": 2}'
+```bash
+python main.py --dataset ARN --model Qwen3-8B-vllm --task mapping --unit conceptual0_evaluative --scoring_method cosine --global_map Role_mapping --config '{"version":1001,"text_modify":"only_root"}'
+```
 
-##
+The script prints accuracy and writes it to `results/results.csv`. Use an unused integer for `version` if the example ID already exists. The script updates an existing row when the same ID is used again, so reuse an ID across `ARN` and `MCQ` only for the **same configuration**.
 
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "conceptual0" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 170, "top_output": 3, "text_modify": "only_root"}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "conceptual0" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 170, "top_output": 2, "text_modify": "only_root"}'
+| CLI flag | Supported values |
+| --- | --- |
+| `--dataset` | `ARN` — Analogical Reasoning on Narratives, two candidate stories; `MCQ` — StoryAnalogy-MCQ, four candidate stories |
+| `--model` | `Qwen3-8B-vllm` or `Llama-3.1-8B-vllm` for local inference; `GPT-4o` for the OpenAI API |
 
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "conceptual0" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 171, "top_output": 3, "text_modify": "only_root"}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "conceptual0" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 171, "top_output": 2, "text_modify": "only_root"}'
+When mapping from caches, `--model` selects which model's saved representations to load. It does not launch that model.
 
+## Generate representations
 
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "conceptual0_evaluative" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 172, "top_output": 3, "text_modify": "only_root"}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "conceptual0_evaluative" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 172, "top_output": 2, "text_modify": "only_root"}'
+Skip this step if you are using the cached files. To regenerate them, select a dataset and a model, then run the stages in order. **These commands overwrite the cached files for that dataset and model**; keep a copy if you want to retain the supplied outputs.
 
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "conceptual0_evaluative" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 173, "top_output": 3, "text_modify": "only_root"}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "conceptual0_evaluative" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 173, "top_output": 2, "text_modify": "only_root"}'
+```bash
+DATASET=ARN
+MODEL=Qwen3-8B-vllm
+mkdir -p Data_new/Units Data_new/Abstraction
+python main.py --dataset "$DATASET" --model "$MODEL" --task unit_extraction --unit events
+for task in timeline_extraction conceptual_abstraction_level0 evaluative_abstraction arc_abstraction stage_abstraction; do
+    python main.py --dataset "$DATASET" --model "$MODEL" --task "$task" --unit events || break
+done
+```
 
+| Task | What it produces | Requires, in addition to extracted events |
+| --- | --- | --- |
+| `timeline_extraction` | The chronological order of events | — |
+| `conceptual_abstraction_level0` | A more general description of each event | — |
+| `evaluative_abstraction` | An event's functional role (state, action, or outcome) and polarity | Timeline |
+| `arc_abstraction` | Each event's role in the narrative arc | Timeline |
+| `stage_abstraction` | One abstract label for each populated narrative stage | Narrative arc |
+| `conceptual_abstraction_level1` | An optional, more general conceptual description | Level-0 conceptual abstractions |
 
+Run `--task conceptual_abstraction_level1 --unit events` after level 0 if you want to map with `--unit conceptual1`. The mapping loader reads the timeline and narrative-arc caches even for event-only or conceptual mapping. GED currently loads all the caches in the example loop, regardless of which graph variant is selected.
 
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "stage" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 174, "top_output": 3}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "stage" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 174, "top_output": 2}'
+## Mapping options
 
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "stage" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 175, "top_output": 3}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "stage" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 175, "top_output": 2}'
+### Input representations
 
-##
+For non-GED mapping, select a representation with `--unit`. For GED, keep `--unit events` and select the graph input with `--global_map`.
 
+| Representation | `--unit` (non-GED) | `--global_map` (GED) |
+| --- | --- | --- |
+| Event phrases | `events` | `GED_events` |
+| Conceptual | `conceptual0` | `GED_conceptual` |
+| Conceptual (more general) | `conceptual1` | — |
+| Conceptual + Evaluative | `conceptual0_evaluative` | `GED_conceptual_evaluative` |
+| Stage | `stage` | `GED_stage` |
+| Stage + Narrative Arc | `stage_arc` | `GED_stage_arc` |
 
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "stage_arc" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 176, "top_output": 3}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "stage_arc" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 176, "top_output": 2}'
+### Scoring functions
 
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "stage_arc" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 177, "top_output": 3}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "stage_arc" --scoring_method "nli" --global_map "Global_mapping" --config '{"version": 177, "top_output": 2}'
-
-
-This repository builds *structural maps* for two narratives. It extracts story units, abstracts them to higher-level concepts, groups them into stages and super-units, and finally computes local and global mappings between the narratives. The pipeline also produces scores that indicate how correct each mapping is.
-
-
-------
-
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events" --config '{"version": 202, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events" --config '{"version": 202, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events" --config '{"version": 203, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events" --config '{"version": 203, "ged_timeout":3.0}'
-
-
-# ##
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual" --config '{"version": 204, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual" --config '{"version": 204, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual" --config '{"version": 205, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual" --config '{"version": 205, "ged_timeout":3.0}'
-
-# ##
-
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_evaluative" --config '{"version": 206, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_evaluative" --config '{"version": 206, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_evaluative" --config '{"version": 207, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_evaluative" --config '{"version": 207, "ged_timeout":3.0}'
-
-# ##
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage" --config '{"version": 208, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage" --config '{"version": 208, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage" --config '{"version": 209, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage" --config '{"version": 209, "ged_timeout":3.0}'
-
-# ##
-
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage_arc" --config '{"version": 210, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage_arc" --config '{"version": 210, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage_arc" --config '{"version": 211, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage_arc" --config '{"version": 211, "ged_timeout":3.0}'
-
-# ##
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events_full" --config '{"version": 212, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events_full" --config '{"version": 212, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events_full" --config '{"version": 213, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events_full" --config '{"version": 213, "ged_timeout":3.0}'
-
-# ##
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_full" --config '{"version": 214, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_full" --config '{"version": 214, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_full" --config '{"version": 215, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_full" --config '{"version": 215, "ged_timeout":3.0}'
-
-
-----------
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "llm_mapping" --unit "sentence" --config '{"prompt": "prompt_message_mapping_ARN_zs"}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "llm_mapping" --unit "sentence" --config '{"prompt": "prompt_message_mapping_MCQ_zs"}'
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "llm_mapping" --unit "sentence" --config '{"prompt": "prompt_message_mapping_ARN_cot"}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "llm_mapping" --unit "sentence" --config '{"prompt": "prompt_message_mapping_MCQ_cot"}'
-
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "llm_mapping" --unit "sentence" --config '{"prompt": "prompt_message_mapping_ARN_zs"}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "llm_mapping" --unit "sentence" --config '{"prompt": "prompt_message_mapping_MCQ_zs"}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "llm_mapping" --unit "sentence" --config '{"prompt": "prompt_message_mapping_ARN_cot"}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "llm_mapping" --unit "sentence" --config '{"prompt": "prompt_message_mapping_MCQ_cot"}'
-
--------
-
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "llm_mapping" --unit "event" --config '{"prompt": "prompt_event_mapping_ARN_zs", "voting": true}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "llm_mapping" --unit "event" --config '{"prompt": "prompt_event_mapping_MCQ_zs", "voting": true}'
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "llm_mapping" --unit "event" --config '{"prompt": "prompt_event_mapping_ARN_cot", "voting": true}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "llm_mapping" --unit "event" --config '{"prompt": "prompt_event_mapping_MCQ_cot", "voting": true}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "llm_mapping" --unit "event" --config '{"prompt": "prompt_event_mapping_ARN_zs", "voting": true}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "llm_mapping" --unit "event" --config '{"prompt": "prompt_event_mapping_MCQ_zs", "voting": true}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "llm_mapping" --unit "event" --config '{"prompt": "prompt_event_mapping_ARN_cot", "voting": true}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "llm_mapping" --unit "event" --config '{"prompt": "prompt_event_mapping_MCQ_cot", "voting": true}'
-
-
---------
-
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events" --config '{"version": 202, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events" --config '{"version": 202, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events" --config '{"version": 203, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events" --config '{"version": 203, "ged_timeout":3.0}'
-
-
-# ##
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual" --config '{"version": 204, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual" --config '{"version": 204, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual" --config '{"version": 205, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual" --config '{"version": 205, "ged_timeout":3.0}'
-
-# ##
-
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_evaluative" --config '{"version": 206, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_evaluative" --config '{"version": 206, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_evaluative" --config '{"version": 207, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_evaluative" --config '{"version": 207, "ged_timeout":3.0}'
-
-# ##
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage" --config '{"version": 208, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage" --config '{"version": 208, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage" --config '{"version": 209, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage" --config '{"version": 209, "ged_timeout":3.0}'
-
-# ##
-
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage_arc" --config '{"version": 210, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage_arc" --config '{"version": 210, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage_arc" --config '{"version": 211, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_stage_arc" --config '{"version": 211, "ged_timeout":3.0}'
-
-# ##
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events_full" --config '{"version": 212, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events_full" --config '{"version": 212, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events_full" --config '{"version": 213, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_events_full" --config '{"version": 213, "ged_timeout":3.0}'
-
-# ##
-
-python main.py --dataset ARN --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_full" --config '{"version": 214, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Qwen3-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_full" --config '{"version": 214, "ged_timeout":3.0}'
-
-python main.py --dataset ARN --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_full" --config '{"version": 215, "ged_timeout":3.0}'
-python main.py --dataset MCQ --model Llama-3.1-8B-vllm --task "mapping" --unit "events" --scoring_method "nli" --global_map "GED_conceptual_full" --config '{"version": 215, "ged_timeout":3.0}'
-
----
-
-## Quick Start
-
-1. **Install dependencies** (see Installation).
-2. **Run Unit Extraction** to produce base units.
-3. **Run Abstraction Extraction** (optional but recommended).
-4. **Run Stage Extraction** (optional, if you use stages).
-5. **Run Super-unit Extraction** (optional, if you use super-units).
-6. **Run Mapping** to produce local/global mappings and scores.
-
-> **Important:** The examples below show the exact flags you must use. Feel free to change *values* like dataset names, model names, and unit/method identifiers **within the allowed sets** described in each task.
-
----
-
-## Installation
-
-This project uses Python and Hugging Face Transformers.
-
-    # Install required packages
-    pip install transformers
-
-
----
-
-## Concepts & Terminology
-
-- **Unit**: The smallest extracted narrative element (e.g., an event phrase). Units are the foundation for all subsequent steps.
-- **Abstraction**: A higher-level representation of a unit (e.g., a generalized event or concept).
-- **Stage**: A grouping of units or abstractions that represent a structural phase of the narrative.
-- **Super-unit**: A higher-order grouping (often derived from stages) that captures broader structure.
-- **Local mapping**: Alignment between specific items (e.g., unit ↔ unit, abstraction ↔ abstraction).
-- **Global mapping**: A narrative-level alignment computed from local scores using a global matching algorithm.
-
----
-
-## Datasets & Models
-
-- **Datasets (`--dataset`)**: `MCQ_random` or `ARN_random`
-- **Models (`--model`)**: currently `Qwen3-8B` or `Llama-3.1-8B`
-
-You can add more models later.
-
----
-
-## Running the Pipeline
-
-We expose the pipeline via a single entry point:
-
-    python main.py ...
-
-Each task below explains the required flags and expected artifacts.
-
----
-
-### 1) Unit Extraction
-
-**Purpose:** Extract base “units” (e.g., event phrases) from the narratives. These are the inputs to all downstream steps.
-
-**Command:**
-
-    python main.py --dataset dataset_name --model model_name --task "unit_extraction" --unit unit_name
-
-**Parameters**
-- `--dataset` — dataset name. Choose one: `MCQ_random` / `ARN_random`.
-- `--model` — model name. Choose one: `Qwen3-8B` / `Llama-3.1-8B`.
-- `--task` — must be `"unit_extraction"`.
-- `--unit` — the unit method/prompt to use (e.g., `unit_event_phrases_3`).
-
-**Example**
-
-    python main.py --dataset MCQ_random --model Qwen3-8B --task "unit_extraction" --unit "unit_event_phrases_3"
-
-Here, `unit_event_phrases_3` selects a specific method in the pipeline.
-
-**Add a New Model Name**
-- Edit `utils/helper_utils.py`:
-  - Add a model loading function.
-  - Update how it is called from the `query_models` functions.
-  - Add an entry to `model_short_dict` mapping the full name to a short name (e.g., `Qwen3-8B` → `Qwen8_`).
-
-**Add a New Unit Name / Method**
-- If it’s a new **prompt**, add it to `prompts_unit.py`.
-- If it’s a new **method**, create a new file in the `utils/` directory.
-- In `unit_extraction.py`, update `event_phrase_extraction_model` so it dispatches the new `--unit` to the correct prompt/method.
-
-**Output**
-
-    {PATH_UNITS}{model_short}{unit_name}_{dataset_name}.pkl
-
-This file contains the extracted units used by later steps.
-
----
-
-### 2) Abstraction Extraction
-
-**Purpose:** Convert previously extracted units into higher-level abstractions.
-
-**Command:**
-
-    python main.py --dataset dataset_name --model model_name --task "abstraction_extractionX" --unit unit_name
-
-**Parameters**
-- `--task` — must **start** with `abstraction_extraction` and be followed by a number or version string that selects the method (e.g., `abstraction_extraction4`).
-- `--unit` — the same unit name used during Unit Extraction. The file `{PATH_UNITS}{model_short}{unit_name}_{dataset_name}.pkl` **must already exist**.
-
-**Example**
-
-    python main.py --dataset ARN_random --model Qwen3-8B --task "abstraction_extraction4" --unit "unit_event_phrases_3"
-
-This loads the units from:
-
-    {PATH_UNITS}{Qwen8_}{unit_event_phrases_3}_{arn_random}.pkl
-
-and extracts abstractions using the method `abstraction_extraction4`.
-
-**Add a New Abstraction Method**
-- Add the prompt in the appropriate file or implement your new method module.
-- Update `abstraction_extraction_model` in `abstraction_extraction.py`.
-- Update `task_abstraction_short` in `utils/helper_utils.py` to assign a short alias.
-
-**Output**
-
-    {PATH_ABSTRACTION}{model_short}{unit_name}_{task_short}_dict_{dataset_name}.pkl
-
----
-
-### 3) Stage Extraction
-
-**Purpose:** Group units/abstractions into narrative **stages**. This is structurally similar to Abstraction Extraction.
-
-**Command:**
-
-    python main.py --dataset ARN_random --model Qwen3-8B --task "stage_extraction2" --unit "unit_event_phrases_2"
-
-**Parameters**
-- Same pattern as Abstraction Extraction, but with `stage_extraction*` methods.
-
-**Add a New Stage Extraction Method**
-- Add the prompt in the specific file or implement a new method.
-- Update `stage_extraction_model` in `stage_extraction.py`.
-- Update `task_stage_short` in `utils/helper_utils.py`.
-
-**Output**
-
-    {PATH_STAGE}{model_short}{unit_name}_{task_short}_{dataset_name}.pkl
-
----
-
-### 4) Super-unit Extraction
-
-**Purpose:** Build higher-order groupings (super-units), typically leveraging previously extracted **stages**.
-
-**Command:**
-
-    python main.py --dataset ARN_random --model Qwen3-8B --task "stage2_super1" --unit "unit_event_phrases_2"
-
-**Parameters**
-- Same pattern as Abstraction Extraction.
-- For `--task`, the first part names the **stage** you want to use (e.g., `stage2`), and the second part names the **super-unit extraction method** (e.g., `super1`).
-
-**Add a New Super-unit Extraction Method**
-- Add the prompt in the specific file or implement your method.
-- Update `superunit_extraction_model` in `superunit_extraction.py`.
-
-**Output**
-
-    {PATH_SUPERUNIT}{model_short}{unit}_{task_short}_{dataset_name}.pkl
-
-
----
-
-### 5) Mapping
-
-**Purpose:** Produce local and global mappings between the two narratives and assign scores to each mapping.
-
-**Command:**
-
-    python main.py --dataset dataset_name --model model_name --task "mapping" --unit unit_name --enrichment enrichment_method --scoring_unit scoring_unit_name --scoring_method scoring_method --scoring_constraint scoring_constraint --global_match mathing_algorithm --top_output number_output --version version_number
-
-**Parameters**
-- `--dataset` — `MCQ_random` / `ARN_random`.
-- `--model` — `Qwen3-8B` / `Llama-3.1-8B`.
-- `--task` — must be `"mapping"`.
-- `--unit` — the unit method name you used when extracting information (ensures consistent file loading).
-- `--enrichment` — whether to enrich the scoring units. Use `"none"` (default) or `"stages"` to incorporate stage information.
-- `--scoring_unit` — the representation used for scoring; supports **units**, **abstractions** (e.g., `abstraction1`, `abstraction2`, ...), or **super-units** (e.g., `stage_abstraction`).
-- `--scoring_method` — `"verbalized"` or `"triple"`, indicating how elements are compared/represented for scoring.
-- `--scoring_constraint` — `"hard"`, `"soft_simple"`, `"soft_parentheses"`, or `"soft_sentence"`, controlling how strictly matches must align when stages are used.
-- `--global_match` — the global mapping algorithm: `"Beam-search"` or `"Beam-search2"`.
-- `--top_output` — the number of best global mapping solutions to return.
-- `--version` — a new version number used to label outputs (choose a number you haven’t used before).
-
-**Example**
-
-    python main.py --dataset ARN_random --model Qwen3-8B --task "mapping" --unit "unit_event_phrases" --enrichment "none" --scoring_unit "stage_abstraction" --scoring_method "verbalized" --scoring_constraint "hard" --global_match "Beam-search" --top_output 3 --version 73
-
-**Remember**
-- All required files must **exist** before mapping.
-- Ensure data is loaded in the **expected formats**.
-- Check `main_mapping.py` for implementation details and data handling.
+| `--scoring_method` | How units are compared |
+| --- | --- |
+| `cosine` | Cosine similarity on `all-MiniLM-L6-v2` embeddings |
+| `cosine_modernbert` | Cosine similarity on `Alibaba-NLP/gte-modernbert-base` embeddings |
+| `mahalanobis` | A distance-based score on MiniLM embeddings using Ledoit–Wolf covariance estimation |
+| `nli` | MiniLM similarity adjusted by entailment, neutrality, and contradiction predictions from `roberta-large-mnli` |
+
+### Mapping algorithms
+
+| `--global_map` | How it aligns stories |
+| --- | --- |
+| `Linear` | Matches units by position |
+| `Role_mapping` | Constrains alignment by narrative role; use `stage` rather than `stage_arc` for stage-based role matching |
+| `Greedy` | Searches for alignments with a beam; set `top_output` in `--config` (3 for ARN or 2 for MCQ in the paper settings) |
+| `Global_mapping` | Finds a maximum-score assignment using SciPy's `linear_sum_assignment` |
+| `GED_*` | Compares story graphs using NetworkX graph edit distance; the suffix selects the graph representation |
+
+For example, to run Conceptual + Evaluative GED with NLI scoring and a one-second timeout per graph comparison:
+
+```bash
+python main.py --dataset ARN --model Qwen3-8B-vllm --task mapping --unit events --scoring_method nli --global_map GED_conceptual_evaluative --config '{"version":1002,"ged_timeout":1.0}'
+```
+
+## LLM baselines
+
+The event-level baselines use the **same extracted events** as YARN and ask the LLM to select the best target directly. Use `--task llm_mapping --unit event` (singular). The examples below use ARN; for MCQ, change both the `--dataset` value and the dataset name in the prompt identifier.
+
+| Baseline | `prompt` for ARN | `voting` |
+| --- | --- | --- |
+| LLM–ZS · Zero-shot | `prompt_event_mapping_ARN_zs` | `false` |
+| LLM–CoT · Zero-shot chain-of-thought | `prompt_event_mapping_ARN_cot` | `false` |
+| LLM–ZS–MV · Zero-shot majority voting | `prompt_event_mapping_ARN_zs` | `true` |
+| LLM–CoT–SC · Chain-of-thought self-consistency | `prompt_event_mapping_ARN_cot` | `true` |
+
+With voting enabled, the script samples three responses at temperature 0.7 and selects the answer by vote. Without voting, it generates one response at temperature 0. Baseline results are written to `results/results_llm_mapping.csv`.
+
+```bash
+python main.py --dataset ARN --model Qwen3-8B-vllm --task llm_mapping --unit event --config '{"prompt":"prompt_event_mapping_ARN_cot","voting":true}'
+```
+
+## Repository layout
+
+| Location | Contents |
+| --- | --- |
+| [`main.py`](main.py) | Command-line entry point |
+| [`Data/Datasets/`](Data/Datasets/) | ARN and StoryAnalogy-MCQ benchmark files |
+| [`Data/Prompts/`](Data/Prompts/) | Prompts for event extraction, abstraction generation, and LLM baselines |
+| [`Data_new/Units/`](Data_new/Units/) | Cached event phrases by model and dataset |
+| [`Data_new/Abstraction/`](Data_new/Abstraction/) | Cached timelines and abstractions by model and dataset |
+| [`utils/Extraction/`](utils/Extraction/) | Event and abstraction extraction |
+| [`utils/Mapping/`](utils/Mapping/) | Unit scoring, alignment algorithms, and graph mapping |
+| [`utils/LLM_mapping/`](utils/LLM_mapping/) | Direct LLM baselines |
+| [`results/`](results/) | Accuracy CSVs for YARN and the baselines |
+
+## Citation
+
+If you use YARN in your research, please cite:
+
+```bibtex
+@article{khojasteh2026enhancing,
+  title={Enhancing Structural Mapping with LLM-derived Abstractions for Analogical Reasoning in Narratives},
+  author={Khojasteh, Mohammadhossein and Jiang, Yifan and De Giorgis, Stefano and van Harmelen, Frank and Ilievski, Filip},
+  journal={arXiv preprint arXiv:2603.29997},
+  year={2026}
+}
+```
